@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon 2024 - Code. Create. Innovate.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cursor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+</head>
+<body>
+    <!-- Loading Screen with Glitch Animation -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="glitch-text" data-text="VERTEX'25">VERTEX'25</div>
+            <div class="loader-progress">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <div class="loader-binary" id="loaderBinary"></div>
+        </div>
+    </div>
+
+    <!-- Binary Code Animation Background -->
+    <div class="binary-background" id="binaryBackground"></div>
+    <!-- Navigation -->
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo-text">VERTEX'25</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="#about" class="nav-link">About <span class="dropdown-arrow">▼</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#about">Overview</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#memories">Memories</a></li>
+                    </ul>
+                </li>
+                <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="#prizes" class="nav-link">Prizes <span class="dropdown-arrow">▼</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#prizes">Main Prizes</a></li>
+                        <li><a href="#sponsors">Sponsors</a></li>
+                        <li><a href="#judges">Judges</a></li>
+                    </ul>
+                </li>
+                <li><a href="#register" class="nav-link">Register</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <!-- Three.js Master Robot Canvas -->
+            <canvas id="masterRobotCanvas" class="master-robot-canvas"></canvas>
+            <!-- 3D Robot Animations -->
+            <div class="robot-3d-container">
+                <div class="robot-3d robot-3d-1">
+                    <div class="robot-head">
+                        <div class="robot-face">
+                            <div class="robot-eye left-eye"></div>
+                            <div class="robot-eye right-eye"></div>
+                            <div class="robot-mouth"></div>
+                        </div>
+                    </div>
+                    <div class="robot-body">
+                        <div class="robot-chest"></div>
+                        <div class="robot-panel"></div>
+                    </div>
+                    <div class="robot-arm left-arm">
+                        <div class="robot-hand"></div>
+                    </div>
+                    <div class="robot-arm right-arm">
+                        <div class="robot-hand"></div>
+                    </div>
+                </div>
+                <div class="robot-3d robot-3d-2">
+                    <div class="robot-head">
+                        <div class="robot-face">
+                            <div class="robot-eye left-eye"></div>
+                            <div class="robot-eye right-eye"></div>
+                            <div class="robot-mouth"></div>
+                        </div>
+                    </div>
+                    <div class="robot-body">
+                        <div class="robot-chest"></div>
+                        <div class="robot-panel"></div>
+                    </div>
+                    <div class="robot-arm left-arm">
+                        <div class="robot-hand"></div>
+                    </div>
+                    <div class="robot-arm right-arm">
+                        <div class="robot-hand"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge glass-card">
+                    <span>🚀 48-Hour Hackathon</span>
+                </div>
+                <h1 class="hero-title" >
+                    <span class="gradient-text">Code. Create.</span>
+                    <span class="gradient-text">Innovate.</span>
+                </h1>
+                <p class="hero-subtitle">Join developers, designers, and innovators for an epic weekend of building the future</p>
+                <div class="hero-stats">
+                    <div class="stat-item glass-card ">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Participants</div>
+                    </div>
+                    <div class="stat-item glass-card">
+                        <div class="stat-number" data-target="48">0</div>
+                        <div class="stat-label">Hours</div>
+                    </div>
+                    <div class="stat-item glass-card">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#register" class="btn btn-primary">Register Now</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About the Hackathon</h2>
+                <p class="section-subtitle">A weekend of innovation, collaboration, and creativity</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card glass-card fade-in card-3d">
+                    <div class="card-icon robot-icon-3d">🤖</div>
+                    <h3>Innovation</h3>
+                    <p>Push the boundaries of technology and create solutions that matter. Build something amazing in just 48 hours.</p>
+                </div>
+                <div class="about-card glass-card fade-in card-3d">
+                    <div class="card-icon robot-icon-3d">🤖</div>
+                    <h3>Collaboration</h3>
+                    <p>Meet like-minded developers, designers, and entrepreneurs. Form teams and build lasting connections.</p>
+                </div>
+                <div class="about-card glass-card fade-in card-3d">
+                    <div class="card-icon robot-icon-3d">🤖</div>
+                    <h3>Competition</h3>
+                    <p>Compete for amazing prizes and recognition. Showcase your skills and get feedback from industry experts.</p>
+                </div>
+                <div class="about-card glass-card fade-in card-3d">
+                    <div class="card-icon robot-icon-3d">🤖</div>
+                    <h3>Learning</h3>
+                    <p>Attend workshops, learn from mentors, and gain insights from industry leaders. Grow your skills in a supportive environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Event Timeline</h2>
+                <p class="section-subtitle">Your 48-hour journey to innovation</p>
+            </div>
+            <div class="timeline-container">
+                <div class="timeline-item glass-card fade-in">
+                    <div class="timeline-date">Day 1 - Friday</div>
+                    <div class="timeline-content">
+                        <h3>Kickoff & Team Formation</h3>
+                        <ul>
+                            <li>6:00 PM - Registration & Networking</li>
+                            <li>7:00 PM - Opening Ceremony</li>
+                            <li>7:30 PM - Keynote Speakers</li>
+                            <li>8:00 PM - Team Formation & Hacking Begins</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item glass-card fade-in">
+                    <div class="timeline-date">Day 2 - Saturday</div>
+                    <div class="timeline-content">
+                        <h3>Hacking & Workshops</h3>
+                        <ul>
+                            <li>9:00 AM - Breakfast & Morning Standup</li>
+                            <li>10:00 AM - Workshop Sessions</li>
+                            <li>12:00 PM - Lunch Break</li>
+                            <li>2:00 PM - Mentorship Sessions</li>
+                            <li>6:00 PM - Dinner & Networking</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item glass-card fade-in">
+                    <div class="timeline-date">Day 3 - Sunday</div>
+                    <div class="timeline-content">
+                        <h3>Final Push & Demos</h3>
+                        <ul>
+                            <li>9:00 AM - Final Development Sprint</li>
+                            <li>12:00 PM - Submission Deadline</li>
+                            <li>1:00 PM - Project Presentations</li>
+                            <li>4:00 PM - Judging & Awards</li>
+                            <li>6:00 PM - Closing Ceremony</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section id="prizes" class="prizes">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Prizes & Rewards</h2>
+                <p class="section-subtitle">Win amazing prizes and recognition</p>
+            </div>
+            <div class="prizes-grid">
+                <div class="prize-card glass-card fade-in">
+                    <div class="prize-rank first">1st</div>
+                    <div class="prize-amount">$10,000</div>
+                    <div class="prize-details">
+                        <p>Cash Prize</p>
+                        <p>Mentorship Program</p>
+                        <p>Industry Recognition</p>
+                    </div>
+                </div>
+                <div class="prize-card glass-card fade-in">
+                    <div class="prize-rank second">2nd</div>
+                    <div class="prize-amount">$5,000</div>
+                    <div class="prize-details">
+                        <p>Cash Prize</p>
+                        <p>Mentorship Program</p>
+                        <p>Industry Recognition</p>
+                    </div>
+                </div>
+                <div class="prize-card glass-card fade-in">
+                    <div class="prize-rank third">3rd</div>
+                    <div class="prize-amount">$2,500</div>
+                    <div class="prize-details">
+                        <p>Cash Prize</p>
+                        <p>Mentorship Program</p>
+                        <p>Industry Recognition</p>
+                    </div>
+                </div>
+            </div>
+            <div class="special-prizes glass-card fade-in">
+                <h3>Special Categories</h3>
+                <div class="special-prizes-grid">
+                    <div class="special-prize-item">
+                        <span class="special-icon">🎨</span>
+                        <span>Best Design - $1,000</span>
+                    </div>
+                    <div class="special-prize-item">
+                        <span class="special-icon">💡</span>
+                        <span>Most Innovative - $1,000</span>
+                    </div>
+                    <div class="special-prize-item">
+                        <span class="special-icon">🌱</span>
+                        <span>Best Social Impact - $1,000</span>
+                    </div>
+                    <div class="special-prize-item">
+                        <span class="special-icon">🚀</span>
+                        <span>Best Pitch - $1,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="register">
+        <div class="container">
+            <div class="register-content glass-card fade-in">
+                <h2 class="section-title">Ready to Hack?</h2>
+                <p class="section-subtitle">Join hundreds of innovators and build something amazing</p>
+                <form class="register-form" id="registerForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="team" name="team" placeholder="Team Name (Optional)">
+                    </div>
+                    <div class="form-group">
+                        <select id="experience" name="experience" required>
+                            <option value="">Select Experience Level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Register Now</button>
+                </form>
+                <p class="form-note">Registration closes 48 hours before the event</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hackathon 2024</h3>
+                    <p>Building the future, one hack at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#prizes">Prizes</a></li>
+                        <li><a href="#register">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: info@hackathon.com</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hackathon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="cursor.js"></script>
+</body>
+</html>
+
